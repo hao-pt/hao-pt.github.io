@@ -1,51 +1,47 @@
 metadata:
-  last_updated: '2026-07-24'
+  last_updated: '2026-08-24'
 papers:
   KxSdvGoAAAAJ:-f6ydRqryjwC:
     citations: 7
     title: 'VQASTO: Visual question answering system for action surveillance based on task ontology'
     year: '2020'
-  KxSdvGoAAAAJ:BqipwSGYUEgC:
-    citations: 14
-    title: Encoder-decoder diffusion language models for efficient training and inference
-    year: '2026'
+  KxSdvGoAAAAJ:2P1L_qKh6hAC:
+    citations: 147
+    title: Simple guidance mechanisms for discrete diffusion models
+    year: '2025'
+  KxSdvGoAAAAJ:70eg2SAEIzsC:
+    citations: 255
+    title: Wavelet diffusion models are fast and scalable image generators
+    year: '2023'
   KxSdvGoAAAAJ:GnPB-g6toBAC:
     citations: 0
     title: 'HyperCT: Low-Rank Hypernet for Unified Chest CT Analysis'
     year: '2026'
   KxSdvGoAAAAJ:JV2RwH3_ST0C:
-    citations: 31
+    citations: 30
     title: 'DiMSUM: Diffusion Mamba--A Scalable and Unified Spatial-Frequency Method for Image Generation'
     year: '2024'
   KxSdvGoAAAAJ:NaGl4SEjCO4C:
-    citations: 1
+    citations: 2
     title: 'Prox-E: Fine-Grained 3D Shape Editing via Primitive-Based Abstractions'
     year: '2026'
   KxSdvGoAAAAJ:O3NaXMp0MMsC:
-    citations: 0
+    citations: 1
     title: 'Raster2Seq: Polygon Sequence Generation for Floorplan Reconstruction'
     year: '2026'
-  KxSdvGoAAAAJ:YFjsv_pBGBYC:
-    citations: 3
-    title: Simple and controllable uniform discrete diffusion language models
-    year: '2025'
   KxSdvGoAAAAJ:bEWYMUwI8FkC:
-    citations: 185
+    citations: 220
     title: Flow matching in latent space
     year: '2023'
-  KxSdvGoAAAAJ:blknAaTinKkC:
-    citations: 133
-    title: Simple guidance mechanisms for discrete diffusion models
-    year: '2025'
-  KxSdvGoAAAAJ:hFOr9nPyWt4C:
-    citations: 251
-    title: Wavelet diffusion models are fast and scalable image generators
-    year: '2023'
   KxSdvGoAAAAJ:hMod-77fHWUC:
-    citations: 19
+    citations: 20
     title: Self-corrected flow distillation for consistent one-step and few-step image generation
     year: '2025'
+  KxSdvGoAAAAJ:ldfaerwXgEUC:
+    citations: 18
+    title: Encoder-decoder diffusion language models for efficient training and inference
+    year: '2026'
   KxSdvGoAAAAJ:r0BpntZqJG4C:
-    citations: 259
+    citations: 276
     title: 'Anti-dreambooth: Protecting users from personalized text-to-image synthesis'
     year: '2023'
