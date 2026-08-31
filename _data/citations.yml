@@ -1,16 +1,16 @@
 metadata:
-  last_updated: '2026-08-24'
+  last_updated: '2026-08-31'
 papers:
   KxSdvGoAAAAJ:-f6ydRqryjwC:
     citations: 7
     title: 'VQASTO: Visual question answering system for action surveillance based on task ontology'
     year: '2020'
   KxSdvGoAAAAJ:2P1L_qKh6hAC:
-    citations: 147
+    citations: 148
     title: Simple guidance mechanisms for discrete diffusion models
     year: '2025'
   KxSdvGoAAAAJ:70eg2SAEIzsC:
-    citations: 255
+    citations: 256
     title: Wavelet diffusion models are fast and scalable image generators
     year: '2023'
   KxSdvGoAAAAJ:GnPB-g6toBAC:
@@ -42,6 +42,6 @@ papers:
     title: Encoder-decoder diffusion language models for efficient training and inference
     year: '2026'
   KxSdvGoAAAAJ:r0BpntZqJG4C:
-    citations: 276
+    citations: 277
     title: 'Anti-dreambooth: Protecting users from personalized text-to-image synthesis'
     year: '2023'
