@@ -25,25 +25,34 @@
   {% endif %}
 {% endunless %}
 
-<a class="research-preview" href="{{ preview_url | escape }}" aria-label="Open preview for {{ entry.title | strip_html | escape }}">
-  {% if animation_url %}
+{% if animation_url %}
+  <button
+    class="research-preview research-preview-toggle"
+    type="button"
+    aria-label="Play or pause preview for {{ entry.title | strip_html | escape }}"
+    aria-pressed="false"
+  >
     <video
-      autoplay
       loop
       muted
       playsinline
-      preload="none"
+      preload="metadata"
       data-src="{{ animation_url | escape }}"
       {% if poster_exists == 'true' %}
         poster="{{ poster_path | relative_url }}"
       {% endif %}
       aria-hidden="true"
     ></video>
-  {% elsif poster_exists == 'true' %}
-    <img src="{{ poster_path | relative_url }}" alt="" loading="lazy" decoding="async">
-  {% elsif preview_ext == 'pdf' or preview_ext == 'gif' %}
-    <span>Open preview</span>
-  {% else %}
-    <img src="{{ preview_url | escape }}" alt="" loading="lazy" decoding="async">
-  {% endif %}
-</a>
+    <span class="research-preview-hint" aria-hidden="true" hidden>Play preview</span>
+  </button>
+{% else %}
+  <a class="research-preview" href="{{ preview_url | escape }}" aria-label="Open preview for {{ entry.title | strip_html | escape }}">
+    {% if poster_exists == 'true' %}
+      <img src="{{ poster_path | relative_url }}" alt="" loading="lazy" decoding="async">
+    {% elsif preview_ext == 'pdf' or preview_ext == 'gif' %}
+      <span>Open preview</span>
+    {% else %}
+      <img src="{{ preview_url | escape }}" alt="" loading="lazy" decoding="async">
+    {% endif %}
+  </a>
+{% endif %}
