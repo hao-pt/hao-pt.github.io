@@ -1,31 +1,38 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
 
+const themeSettings = ["system", "light", "dark"];
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+const nextThemeSetting = () => themeSettings[(themeSettings.indexOf(determineThemeSetting()) + 1) % themeSettings.length];
+
 // Toggle through light, dark, and system theme settings.
 let toggleThemeSetting = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    setThemeSetting("light");
-  } else if (themeSetting == "light") {
-    setThemeSetting("dark");
-  } else {
-    setThemeSetting("system");
-  }
+  setThemeSetting(nextThemeSetting());
 };
 
 // Change the theme setting and apply the theme.
 let setThemeSetting = (themeSetting) => {
-  localStorage.setItem("theme", themeSetting);
+  try {
+    window.localStorage.setItem("theme", themeSetting);
+  } catch {
+    // Keep the current tab usable when browser storage is unavailable.
+  }
 
-  document.documentElement.setAttribute("data-theme-setting", themeSetting);
-
-  applyTheme();
+  applyTheme(themeSetting);
 };
 
 // Apply the computed dark or light theme to the website.
-let applyTheme = () => {
-  let theme = determineComputedTheme();
+let applyTheme = (themeSetting = determineThemeSetting()) => {
+  const { dataset } = document.documentElement;
+  const previousTheme = dataset.theme;
+  dataset.themeSetting = themeSetting;
+  const theme = determineComputedTheme();
+  dataset.theme = theme;
+  updateThemeToggle();
 
-  transTheme();
+  if (theme === previousTheme) return;
+
+  document.querySelectorAll("table").forEach((table) => table.classList.toggle("table-dark", theme === "dark"));
   setHighlight(theme);
   setGiscusTheme(theme);
   setSearchTheme(theme);
@@ -57,30 +64,13 @@ let applyTheme = () => {
     setVegaLiteTheme(theme);
   }
 
-  document.documentElement.setAttribute("data-theme", theme);
-
-  // Add class to tables.
-  let tables = document.getElementsByTagName("table");
-  for (let i = 0; i < tables.length; i++) {
-    if (theme == "dark") {
-      tables[i].classList.add("table-dark");
-    } else {
-      tables[i].classList.remove("table-dark");
-    }
-  }
-
   // Set jupyter notebooks themes.
-  let jupyterNotebooks = document.getElementsByClassName("jupyter-notebook-iframe-container");
-  for (let i = 0; i < jupyterNotebooks.length; i++) {
-    let bodyElement = jupyterNotebooks[i].getElementsByTagName("iframe")[0].contentWindow.document.body;
-    if (theme == "dark") {
-      bodyElement.setAttribute("data-jp-theme-light", "false");
-      bodyElement.setAttribute("data-jp-theme-name", "JupyterLab Dark");
-    } else {
-      bodyElement.setAttribute("data-jp-theme-light", "true");
-      bodyElement.setAttribute("data-jp-theme-name", "JupyterLab Light");
-    }
-  }
+  document.querySelectorAll(".jupyter-notebook-iframe-container iframe").forEach((iframe) => {
+    const body = iframe.contentDocument?.body;
+    if (!body) return;
+    body.setAttribute("data-jp-theme-light", String(theme === "light"));
+    body.setAttribute("data-jp-theme-name", theme === "dark" ? "JupyterLab Dark" : "JupyterLab Light");
+  });
 
   // Updates the background of medium-zoom overlay.
   if (typeof medium_zoom !== "undefined") {
@@ -258,56 +248,53 @@ let setCookieConsentTheme = (theme) => {
   }
 };
 
-let transTheme = () => {
-  document.documentElement.classList.add("transition");
-  window.setTimeout(() => {
-    document.documentElement.classList.remove("transition");
-  }, 500);
-};
+let determineThemeSetting = () => document.documentElement.dataset.themeSetting ?? "system";
 
-// Determine the expected state of the theme toggle, which can be "dark", "light", or
-// "system". Default is "system".
-let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
-  if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
-    themeSetting = "system";
+const readSavedThemeSetting = () => {
+  try {
+    const themeSetting = window.localStorage.getItem("theme");
+    return themeSettings.includes(themeSetting) ? themeSetting : "system";
+  } catch {
+    return determineThemeSetting();
   }
-  return themeSetting;
 };
 
 // Determine the computed theme, which can be "dark" or "light". If the theme setting is
 // "system", the computed theme is determined based on the user's system preference.
 let determineComputedTheme = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    const userPref = window.matchMedia;
-    if (userPref && userPref("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    } else {
-      return "light";
-    }
-  } else {
-    return themeSetting;
-  }
+  const themeSetting = determineThemeSetting();
+  if (themeSetting !== "system") return themeSetting;
+  return systemTheme.matches ? "dark" : "light";
+};
+
+const updateThemeToggle = () => {
+  const button = document.getElementById("light-toggle");
+  if (!button) return;
+  const names = { system: "System", light: "Light", dark: "Dark" };
+  const setting = determineThemeSetting();
+  const current = setting === "system" ? `System (${names[determineComputedTheme()]})` : names[setting];
+  button.title = `Appearance: ${current}. Switch to ${names[nextThemeSetting()]}.`;
+  button.setAttribute("aria-label", button.title);
 };
 
 let initTheme = () => {
-  let themeSetting = determineThemeSetting();
+  applyTheme(readSavedThemeSetting());
 
-  setThemeSetting(themeSetting);
-
-  // Add event listener to the theme toggle button.
-  document.addEventListener("DOMContentLoaded", function () {
-    const mode_toggle = document.getElementById("light-toggle");
-
-    mode_toggle.addEventListener("click", function () {
-      toggleThemeSetting();
-    });
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("light-toggle")?.addEventListener("click", toggleThemeSetting);
+    updateThemeToggle();
   });
 
-  // Add event listener to the system theme preference change.
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
-    applyTheme();
+  systemTheme.addEventListener("change", () => {
+    if (determineThemeSetting() === "system") applyTheme();
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === "theme" || event.key === null) applyTheme(readSavedThemeSetting());
+  });
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) applyTheme(readSavedThemeSetting());
   });
 };
 

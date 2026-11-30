@@ -112,16 +112,6 @@ progress::-moz-progress-bar {
   height: inherit;
 }
 
-// Themes transition
-
-html.transition,
-html.transition *,
-html.transition *:before,
-html.transition *:after {
-  transition: all 750ms !important;
-  transition-delay: 0 !important;
-}
-
 // Copy button
 
 .code-display-wrapper {

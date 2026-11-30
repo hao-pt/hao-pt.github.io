@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ page.title | escape }}</title>
+    <link rel="canonical" href="{{ page.nav_url | split: '#' | first | absolute_url }}">
+    <meta http-equiv="refresh" content="0; url={{ page.nav_url | relative_url }}">
+  </head>
+  <body>
+    <p>
+      <a href="{{ page.nav_url | relative_url }}">{{ page.title | escape }}</a>
+    </p>
+  </body>
+</html>

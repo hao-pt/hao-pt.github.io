@@ -1,0 +1,49 @@
+{% assign preview_url = entry.preview %}
+{% assign preview_ext = entry.preview | split: '?' | first | split: '#' | first | split: '.' | last | downcase %}
+{% assign animation_url = null %}
+{% assign poster_exists = '' %}
+{% unless entry.preview contains '://' %}
+  {% assign preview_url = entry.preview | prepend: '/assets/img/publication_preview/' | relative_url %}
+{% endunless %}
+{% if preview_ext == 'mp4' %}
+  {% assign animation_url = preview_url %}
+{% endif %}
+
+{% unless entry.preview contains '://' %}
+  {% comment %}Local posters and optimized videos use the original preview's filename stem.{% endcomment %}
+  {% assign preview_parts = entry.preview | split: '.' %}
+  {% assign stem_length = preview_parts.size | minus: 1 %}
+  {% assign preview_stem = preview_parts | slice: 0, stem_length | join: '.' %}
+  {% assign poster_path = preview_stem | prepend: '/assets/img/publication_preview/posters/' | append: '.webp' %}
+  {% capture poster_exists %}{% file_exists {{ poster_path }} %}{% endcapture %}
+  {% if preview_ext == 'mp4' or preview_ext == 'gif' %}
+    {% assign animation_path = preview_stem | prepend: '/assets/img/publication_preview/animations/' | append: '.mp4' %}
+    {% capture animation_exists %}{% file_exists {{ animation_path }} %}{% endcapture %}
+    {% if animation_exists == 'true' %}
+      {% assign animation_url = animation_path | relative_url %}
+    {% endif %}
+  {% endif %}
+{% endunless %}
+
+<a class="research-preview" href="{{ preview_url | escape }}" aria-label="Open preview for {{ entry.title | strip_html | escape }}">
+  {% if animation_url %}
+    <video
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="none"
+      data-src="{{ animation_url | escape }}"
+      {% if poster_exists == 'true' %}
+        poster="{{ poster_path | relative_url }}"
+      {% endif %}
+      aria-hidden="true"
+    ></video>
+  {% elsif poster_exists == 'true' %}
+    <img src="{{ poster_path | relative_url }}" alt="" loading="lazy" decoding="async">
+  {% elsif preview_ext == 'pdf' or preview_ext == 'gif' %}
+    <span>Open preview</span>
+  {% else %}
+    <img src="{{ preview_url | escape }}" alt="" loading="lazy" decoding="async">
+  {% endif %}
+</a>
