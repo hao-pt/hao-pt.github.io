@@ -26,3 +26,27 @@
 "le":
   - firstname: ["Thanh Van", "T. V."]
     url: https://github.com/Luvata
+"levy":
+  - firstname: ["Matan", "M."]
+    url: https://matanlevy.com/
+"aberman":
+  - firstname: ["Kfir", "K."]
+    url: https://kfiraberman.github.io/
+"averbuch-elor":
+  - firstname: ["Hadar", "H."]
+    url: https://www.cs.cornell.edu/~he93/
+"liu":
+  - firstname: ["Fengbei", "F."]
+    url: https://lfb-1.github.io/
+"richter":
+  - firstname: ["Ilan", "I."]
+    url: https://scholar.google.com/citations?user=0KzT3pkAAAAJ&hl=en
+"raikhelkar":
+  - firstname: ["Jayant", "J."]
+    url: https://scholar.google.com/citations?user=xFTHAkwAAAAJ&hl=en
+"estrin":
+  - firstname: ["Deborah", "D."]
+    url: https://destrin.tech.cornell.edu/
+"sabuncu":
+  - firstname: ["Mert R.", "M. R."]
+    url: https://sabuncu.engineering.cornell.edu/

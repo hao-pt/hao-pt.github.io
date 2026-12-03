@@ -436,9 +436,7 @@
     {% if entry.bibtex_show %}
       <!-- Hidden bibtex block -->
       <div id="{{ entry.key }}-bibtex" class="bibtex hidden" hidden>
-        {% highlight bibtex %}
-        {{- entry.bibtex | hideCustomBibtex -}}
-        {% endhighlight %}
+        {% include publication_bibtex.liquid %}
       </div>
     {% endif %}
 
