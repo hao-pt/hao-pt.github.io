@@ -50,3 +50,15 @@
 "sabuncu":
   - firstname: ["Mert R.", "M. R."]
     url: https://sabuncu.engineering.cornell.edu/
+"sella":
+  - firstname: ["Etai", "E."]
+    url: https://etaisella.github.io/
+"amiel":
+  - firstname: ["Nitay", "N."]
+    url: https://www.linkedin.com/in/nitay-amiel/
+"litany":
+  - firstname: ["Or", "O."]
+    url: https://orlitany.github.io/
+"patashnik":
+  - firstname: ["Or", "O."]
+    url: https://orpatashnik.github.io/
