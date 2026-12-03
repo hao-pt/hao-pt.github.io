@@ -64,14 +64,6 @@ let applyTheme = (themeSetting = determineThemeSetting()) => {
     setVegaLiteTheme(theme);
   }
 
-  // Set jupyter notebooks themes.
-  document.querySelectorAll(".jupyter-notebook-iframe-container iframe").forEach((iframe) => {
-    const body = iframe.contentDocument?.body;
-    if (!body) return;
-    body.setAttribute("data-jp-theme-light", String(theme === "light"));
-    body.setAttribute("data-jp-theme-name", theme === "dark" ? "JupyterLab Dark" : "JupyterLab Light");
-  });
-
   // Updates the background of medium-zoom overlay.
   if (typeof medium_zoom !== "undefined") {
     medium_zoom.update({

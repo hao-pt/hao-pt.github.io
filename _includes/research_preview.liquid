@@ -11,7 +11,7 @@
 
 {% unless entry.preview contains '://' %}
   {% comment %}Local posters and optimized videos use the original preview's filename stem.{% endcomment %}
-  {% assign preview_parts = entry.preview | split: '.' %}
+  {% assign preview_parts = entry.preview | split: '/' | last | split: '.' %}
   {% assign stem_length = preview_parts.size | minus: 1 %}
   {% assign preview_stem = preview_parts | slice: 0, stem_length | join: '.' %}
   {% assign poster_path = preview_stem | prepend: '/assets/img/publication_preview/posters/' | append: '.webp' %}

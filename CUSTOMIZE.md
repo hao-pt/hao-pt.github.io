@@ -27,7 +27,6 @@ Here we will give you some tips on how to customize the website. One important t
     - [Using Both Formats Simultaneously](#using-both-formats-simultaneously)
     - [Automatic PDF Generation (RenderCV only)](#automatic-pdf-generation-rendercv-only)
   - [Modifying the user and repository information](#modifying-the-user-and-repository-information)
-    - [Configuring external service URLs](#configuring-external-service-urls)
   - [Creating new pages](#creating-new-pages)
   - [Creating new blog posts](#creating-new-blog-posts)
   - [Creating new projects](#creating-new-projects)
@@ -76,8 +75,6 @@ Here we will give you some tips on how to customize the website. One important t
     - [Removing the publications page](#removing-the-publications-page)
     - [Removing the repositories page](#removing-the-repositories-page)
     - [You can also remove pages through commenting out front-matter blocks](#you-can-also-remove-pages-through-commenting-out-front-matter-blocks)
-  - [Adding Token for Lighthouse Badger](#adding-token-for-lighthouse-badger)
-    - [Personal Access Token (fine-grained) Permissions for Lighthouse Badger:](#personal-access-token-fine-grained-permissions-for-lighthouse-badger)
   - [Customizing fonts, spacing, and more](#customizing-fonts-spacing-and-more)
   - [Scheduled Posts](#scheduled-posts)
     - [Name Format](#name-format)
@@ -282,14 +279,13 @@ Understanding al-folio's technology stack will help you better customize and ext
   - `classifier-reborn`: Used for categorizing and finding related blog posts
   - `jekyll-archives-v2`: Creates archive pages for posts and collections organized by category, tag, or date
   - `jekyll-feed`: Generates an Atom (RSS-like) feed for your content
-  - `jekyll-jupyter-notebook`: Integrates Jupyter notebooks into your site
   - `jekyll-minifier`: Minifies HTML, CSS, and JavaScript for better performance
   - `jekyll-paginate-v2`: Handles pagination for blog posts and archives
   - `jekyll-scholar`: Manages bibliography files (BibTeX) and generates publication pages with citations
   - `jekyll-tabs`: Adds tabbed content support
   - `jekyll-toc`: Automatically generates table of contents for pages with headers
   - `jemoji`: Converts emoji shortcodes to emoji images
-  - Other utilities: `jekyll-link-attributes`, `jekyll-imagemagick`, `jekyll-twitter-plugin`, `jekyll-get-json`, and more
+  - Other utilities: `jekyll-link-attributes`, `jekyll-imagemagick`, `jekyll-get-json`, and more
 
 - **Python**: Used for utility scripts like citation updates via Google Scholar (located in `bin/`)
 
@@ -297,10 +293,9 @@ Understanding al-folio's technology stack will help you better customize and ext
 
 - **GitHub Actions**: Automated workflows for building, testing, and deploying your site. Workflows are defined in `.github/workflows/`:
   - **Deploy**: Automatically builds and deploys your site to GitHub Pages when you push changes to the main branch
-  - **Link checking**: Validates that all links in your site are not broken
+  - **Link checking**: Checks local links in the deploy build output
   - **Code formatting**: Ensures code follows the Prettier code style
   - **Accessibility testing**: Checks for accessibility issues using Axe
-  - **Lighthouse**: Measures site performance and best practices
   - **Citation updates**: Automatically fetches citation counts from Google Scholar
 
 - **GitHub Pages**: Free hosting for your static website built by Jekyll
@@ -381,31 +376,7 @@ Delete or comment out the [`.github/workflows/render-cv.yml`](.github/workflows/
 
 ## Modifying the user and repository information
 
-The user and repository information is defined in [\_data/repositories.yml](_data/repositories.yml). You can add as many users and repositories as you want. Both informations are used in the `repositories` section.
-
-### Configuring external service URLs
-
-The repository page uses external services to display GitHub statistics and trophies. By default, these are:
-
-- `github-readme-stats.vercel.app` for user stats and repository cards
-- `github-profile-trophy.vercel.app` for GitHub profile trophies
-
-**Important:** These default services are hosted by third parties and may not be available 100% of the time. For better reliability, privacy, and customization, you can self-host these services and configure your website to use your own instances.
-
-To use your own instances of these services, configure the URLs in [\_config.yml](_config.yml):
-
-```yaml
-external_services:
-  github_readme_stats_url: https://github-readme-stats.vercel.app
-  github_profile_trophy_url: https://github-profile-trophy.vercel.app
-```
-
-To self-host these services, follow the deployment instructions in their respective repositories:
-
-- [github-readme-stats](https://github.com/anuraghazra/github-readme-stats)
-- [github-profile-trophy](https://github.com/ryo-ma/github-profile-trophy)
-
-Once deployed, update the URLs above to point to your custom deployment.
+Edit the profiles and repositories listed in [the repository data](_data/repositories.yml). The repositories page links directly to GitHub.
 
 ## Creating new pages
 
@@ -413,7 +384,7 @@ You can create new pages by adding new Markdown files in the [\_pages](_pages/) 
 
 ## Creating new blog posts
 
-To create a new blog post, you can add a new Markdown file in the [\_posts](_posts/) directory, which is the [default location for posts in Jekyll](https://jekyllrb.com/docs/posts/). The [name of the file must follow](https://jekyllrb.com/docs/posts/#creating-posts) the format `YYYY-MM-DD-title.md`. The easiest way to do this is to copy an existing blog post and modify it. Note that some blog posts have optional fields in the [frontmatter](https://jekyllrb.com/docs/front-matter/) that are used to enable specific behaviors or functions.
+To create a new blog post, you can add a new Markdown file in the `_posts/` directory, which is the [default location for posts in Jekyll](https://jekyllrb.com/docs/posts/). The [name of the file must follow](https://jekyllrb.com/docs/posts/#creating-posts) the format `YYYY-MM-DD-title.md`. The easiest way to do this is to copy an existing blog post and modify it. Note that some blog posts have optional fields in the [frontmatter](https://jekyllrb.com/docs/front-matter/) that are used to enable specific behaviors or functions.
 
 If you want to create blog posts that are not ready to be published, but you want to track it with git, you can create a [\_drafts](https://jekyllrb.com/docs/posts/#drafts) directory and store them there.
 
@@ -421,7 +392,7 @@ Note that `posts` is also a collection, but it is a default collection created a
 
 ## Creating new projects
 
-You can create new projects by adding new Markdown files in the [\_projects](_projects/) directory. The easiest way to do this is to copy an existing project and modify it.
+You can create new projects by adding new Markdown files in the `_projects/` directory. The easiest way to do this is to copy an existing project and modify it.
 
 ## Adding some news
 
@@ -471,7 +442,7 @@ To create a new collection, follow these steps. We will create a `courses` colle
 
 3. **Create a landing page for your collection**
 
-   Add a Markdown file in `_pages/` (e.g., `courses.md`) that will serve as the main page for your collection. You can use [\_pages/projects.md](_pages/projects.md) or [\_pages/books.md](_pages/books.md) as a template and adapt it for your needs.
+   Add a Markdown file in `_pages/` (e.g., `courses.md`) that will serve as the main page for your collection.
 
    In your landing page, access your collection using the `site.COLLECTION_NAME` variable:
 
@@ -486,7 +457,7 @@ To create a new collection, follow these steps. We will create a `courses` colle
 
 4. **Add a navigation link to your collection page**
 
-   Update [\_pages/dropdown.md](_pages/dropdown.md) or the navigation configuration of your page. In the frontmatter of your collection landing page (e.g., `_pages/courses.md`), add:
+   In the frontmatter of your collection landing page (e.g., `_pages/courses.md`), add:
 
    ```yaml
    nav: true
@@ -1102,7 +1073,6 @@ exclude:
   - _pages/blog.md
   - _posts/
   - _projects/?_project.md
-  - assets/jupyter/blog.ipynb
 ```
 
 Here is a list of the main components that you may want to delete, and how to do it. Don't forget if you delete a page to update the `nav_order` of the remaining pages.
@@ -1111,9 +1081,9 @@ Here is a list of the main components that you may want to delete, and how to do
 
 To remove the blog, you have to:
 
-- delete [\_posts](_posts/) directory
-- delete blog page [\_pages/blog.md](_pages/blog.md)
-- remove reference to blog page in our [\_pages/dropdown.md](_pages/dropdown.md)
+- delete `_posts/` directory
+- delete blog page `_pages/blog.md`
+- remove any links to that page from the navigation
 - remove the `latest_posts` part in [\_pages/about.md](_pages/about.md)
 - remove the `Blog` section in the [\_config.yml](_config.yml) file and the related parts, like the `jekyll-archives`
 
@@ -1122,7 +1092,6 @@ You can also:
 - delete [\_includes/latest_posts.liquid](_includes/latest_posts.liquid)
 - delete [\_includes/related_posts.liquid](_includes/related_posts.liquid)
 - delete [\_layouts/archive.liquid](_layouts/archive.liquid) (unless you have a custom collection that uses it)
-- delete [\_plugins/external-posts.rb](_plugins/external-posts.rb)
 - remove the `jekyll-archives-v2` gem from the [Gemfile](Gemfile) and the `plugins` section in [\_config.yml](_config.yml) (unless you have a custom collection that uses it)
 - remove the `classifier-reborn` gem from the [Gemfile](Gemfile)
 
@@ -1139,9 +1108,9 @@ To remove the news section, you can:
 
 To remove the projects, you can:
 
-- delete the [\_projects](_projects/) directory
-- delete the projects page [\_pages/projects.md](_pages/projects.md)
-- remove reference to projects page in our [\_pages/dropdown.md](_pages/dropdown.md)
+- delete the `_projects/` directory
+- delete the projects page `_pages/projects.md`
+- remove any links to that page from the navigation
 - remove projects part in the `Collections` section in the [\_config.yml](_config.yml) file
 
 You can also:
@@ -1155,7 +1124,7 @@ To remove the publications, you can:
 
 - delete the [\_bibliography](_bibliography/) directory
 - delete the publications page [\_pages/publications.md](_pages/publications.md)
-- remove reference to publications page in our [\_pages/dropdown.md](_pages/dropdown.md)
+- remove any links to that page from the navigation
 - remove `Jekyll Scholar` section in the [\_config.yml](_config.yml) file
 
 You can also:
@@ -1174,7 +1143,7 @@ You can also:
 To remove the repositories, you can:
 
 - delete the repositories page [\_pages/repositories.md](_pages/repositories.md)
-- delete [\_includes/repository/](_includes/repository/) directory
+- remove `_data/repositories.yml` if you no longer need the repository list
 
 ### You can also remove pages through commenting out front-matter blocks
 
@@ -1197,19 +1166,6 @@ collection: books
 
 ## Books that I am reading, have read, or will read
 ```
-
-## Adding Token for Lighthouse Badger
-
-To add secrets for [lighthouse-badger](https://github.com/alshedivat/al-folio/actions/workflows/lighthouse-badger.yml), create a [personal access token (PAT)](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token) and add it as a [secret](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions#creating-encrypted-secrets-for-a-repository) named `LIGHTHOUSE_BADGER_TOKEN` to your repository. The [lighthouse-badger documentation](https://github.com/MyActionWay/lighthouse-badger-workflows#lighthouse-badger-easyyml) specifies using an environment variable, but using it as a secret is more secure and appropriate for a PAT.
-
-Also In case you face the error: "Input required and not supplied: token" in the Lighthouse Badger action, this solution resolves it.
-
-### Personal Access Token (fine-grained) Permissions for Lighthouse Badger:
-
-- **contents**: access: read and write
-- **metadata**: access: read-only
-
-Due to the necessary permissions (PAT and others mentioned above), it is recommended to use it as a secret rather than an environment variable.
 
 ## Customizing fonts, spacing, and more
 
