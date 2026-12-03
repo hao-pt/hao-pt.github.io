@@ -1,0 +1,51 @@
+{%- assign publication_status = entry.published | strip | downcase -%}
+{%- assign journal = entry.journal | strip -%}
+{%- assign journal_prefix = journal | downcase | slice: 0, 14 -%}
+{%- if publication_status == blank -%}
+  {%- if entry.type == 'unpublished' or journal_prefix == 'arxiv preprint' -%}
+    {%- assign publication_status = 'false' -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign citation_type = entry.type -%}
+{%- assign citation_fields = 'booktitle,title,author,year' | split: ',' -%}
+{%- if publication_status == 'false' -%}
+  {%- assign citation_type = 'article' -%}
+  {%- assign citation_fields = 'title,author,journal,year' | split: ',' -%}
+  {%- assign arxiv_id = entry.arxiv | strip -%}
+  {%- if arxiv_id == blank -%}
+    {%- assign journal_parts = journal | regex_replace: '(?i)arxiv:', 'arXiv:' | split: 'arXiv:' -%}
+    {%- if journal_parts.size > 1 -%}
+      {%- assign arxiv_id = journal_parts.last | strip | split: ' ' | first -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- assign citation_journal = arxiv_id | default: '<tbd>' | prepend: '{arXiv preprint arXiv:' | append: '}' -%}
+{%- endif -%}
+
+{% comment %}Read only the allowed fields from the serialized entry to preserve BibTeX braces and LaTeX escapes.{% endcomment %}
+{%- assign source = entry.bibtex | newline_to_br | strip_newlines -%}
+{%- assign citation_lines = '' | split: ',' -%}
+{%- for field in citation_fields -%}
+  {%- if field == 'journal' -%}
+    {%- assign value = citation_journal -%}
+  {%- else -%}
+    {%- assign field_start = field | prepend: '<br />  ' | append: ' = ' -%}
+    {%- assign value = source | split: field_start | slice: 1 | first | split: '<br />' | first | regex_replace: ',$', '' -%}
+    {%- if field == 'author' -%}
+      {%- assign value = value | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if value != blank -%}
+    {%- assign line = field | prepend: '  ' | append: ' = ' | append: value -%}
+    {%- assign citation_lines = citation_lines | push: line -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- capture separator -%}
+,
+{% endcapture -%}
+{% highlight bibtex %}
+@{{ citation_type }}{
+{{- entry.key }},
+{{ citation_lines | join: separator }}
+}
+{% endhighlight %}
