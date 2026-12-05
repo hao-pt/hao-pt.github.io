@@ -5,6 +5,7 @@ permalink: /
 pronouce: How Fung
 subtitle: Computer Science PhD student at Cornell Tech
 research_page: true
+internship_note: "I’m actively looking for a summer internship—please reach out if there’s a good fit! 🤝"
 
 profile:
   image: prof_pic.webp
@@ -26,9 +27,5 @@ Greetings! I am a PhD student in Computer Science at Cornell Tech, NYC, advised 
 Previously, I was an AI Research Resident at <a href="https://www.vinai.io/">VinAI (now Qualcomm AI)</a>, where I was fortunate to work under the mentorship of Dr. <a href="https://scholar.google.com/citations?user=FYZ5ODQAAAAJ&hl=en/">Anh Tran</a>. Before that, I received my Bachelor of Computer Science from <a href="https://www.hcmus.edu.vn/">Ho Chi Minh City University of Science</a> (HCMUS) in Vietnam.
 
 During my PhD study, I am fortunate to intern at Apple AI/ML.
-
-<!-- <p style="color: #32CD32">
-Note: I’m currently looking for a summer internship in 2025. Feel free to email me if there’s a good fit. Best regards!
-</p> -->
 
 <!-- **Email**: tienhaophung (at) gmail (dot) com -->

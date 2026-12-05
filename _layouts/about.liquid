@@ -31,6 +31,10 @@ layout: default
   </div>
 </section>
 
+{% if page.internship_note %}
+  <p class="research-internship-note">{{ page.internship_note | escape }}</p>
+{% endif %}
+
 {% if page.announcements.enabled %}
   <section class="research-section" aria-labelledby="news">
     <header class="research-section-heading">
