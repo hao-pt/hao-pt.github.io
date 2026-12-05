@@ -7,16 +7,21 @@
   selected    = {true},
   published   = {false},
   abstract    = {Modern generative models increasingly emphasize open-ended control through natural language. Yet, many real-world applications demand a different capability: the ability to precisely generate content according to a well-defined set of domain-specific attributes. Achieving such control requires learning how numerical measurements and categorical labels manifest visually, as well as how their interdependencies shape the generated content. To this end, we propose a lightweight conditioning framework that enriches pretrained generators with domain-specific attribute control. Our unified attribute encoder guides a generative backbone through complementary pathways of global feature modulation and fine-grained attribute-level cross-attention. Extensive experiments across diverse domains, including 3D chest CT synthesis and satellite image generation, demonstrate substantial improvements in generation quality and attribute adherence over text-only conditioning. Moreover, we demonstrate the downstream utility of our approach by using attribute-controlled synthetic CT volumes to augment training data and improve clinical screening performance.},
+  page        = {https://cornell-vailab.github.io/BePrecise/},
+  preview     = {animations/beprecise.mp4},
   bibtex_show = {true}
 }
 
 @misc{phung2026dna,
   title       = {Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing},
   author      = {Hao Phung and Matan Levy and Kfir Aberman and Hadar Averbuch-Elor},
+  arxiv       = {2612.06310},
   year        = {2026},
   selected    = {true},
   published   = {false},
   abstract    = {Modern video editing models are typically built upon pretrained video generation models, inheriting their substantial computational demands while introducing additional overhead to process the source video. This creates a paradoxical compute regime: editing requires additional computation to process the source video, even though source tokens encode content that is given and need not be synthesized from scratch. In this work, we uncover a consistent computational asymmetry between the source and target tokens, finding that source features are more redundant than target features across both denoising steps and neighboring frames. Motivated by this observation, we introduce DnA, a training-free, role-aware acceleration framework that independently optimizes feature caching and temporal token reduction for source and target tokens under a given compute budget. Across diverse video editors, editing tasks, and acceleration methods, our approach consistently improves the quality–compute trade-off, preserving visual fidelity even at aggressive acceleration rates of up to 10× in FLOPs.},
+  page        = {https://cornell-vailab.github.io/DnA/},
+  preview     = {animations/dna.mp4},
   bibtex_show = {true}
 }
 
