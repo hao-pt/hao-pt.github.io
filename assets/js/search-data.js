@@ -53,6 +53,9 @@ ninja.data = [{
           section: "News",},{id: "news-sparkles-raster2seq-and-prox-e-have-been-accepted-to-siggraph-2026",
           title: ':sparkles: Raster2Seq and Prox-E have been accepted to SIGGRAPH 2026.',
           description: "",
+          section: "News",},{id: "news-officially-a-phd-candidate-yay",
+          title: '🎓 Officially a PhD candidate! Yay!!!',
+          description: "",
           section: "News",},{
         id: 'social-cv',
         title: 'CV',
