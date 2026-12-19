@@ -22,7 +22,7 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-Greetings! I am a PhD student in Computer Science at Cornell Tech, NYC, advised by <a href='https://www.hadarelor.com/'>Hadar Averbuch-Elor</a>. My research interests are in generative models and multimodal computer vision, with a focus on improving controllability and efficiency.
+Greetings! I am a PhD candidate in Computer Science at Cornell Tech, NYC, advised by <a href='https://www.hadarelor.com/'>Hadar Averbuch-Elor</a>. My research interests are in generative models and multimodal computer vision, with a focus on improving controllability and efficiency.
 
 Previously, I was an AI Research Resident at <a href="https://www.vinai.io/">VinAI (now Qualcomm AI)</a>, where I was fortunate to work under the mentorship of Dr. <a href="https://scholar.google.com/citations?user=FYZ5ODQAAAAJ&hl=en/">Anh Tran</a>. Before that, I received my Bachelor of Computer Science from <a href="https://www.hcmus.edu.vn/">Ho Chi Minh City University of Science</a> (HCMUS) in Vietnam.
 
